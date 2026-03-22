@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="bs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kino – Filmovi</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="filmovi.css" />
+  </head>
+  <body>
+    <nav>
+      <a class="nav-logo" href="#">🎬 CineHero</a>
+      <ul>
+        <li><a href="filmovi.html" class="active">Filmovi</a></li>
+        <li><a href="raspored.html">Raspored</a></li>
+        <li><a href="sala.html">Sala</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-slide active" data-slide="0">
+        <div class="hero-poster">
+          <img
+            src="https://resizing.flixster.com/RDZe6rzQh-0nZ3VH718YmvPgvHc=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzdmNjRjOGZkLWMxMzYtNGVlYi1iMzUyLTA0YjdlN2E2N2M2ZS5qcGc="
+            alt="Kill Bill"
+          />
+        </div>
+        <div class="hero-info">
+          <span class="hero-badge">Akcija &middot; Istaknuto</span>
+          <h1>Kill Bill</h1>
+          <p>
+            Osveta nikad nije bila epskija. I nikad potpunija. Vizija Quentina
+            Tarantina u svom konačnom obliku objedinjuje Volume 1 i Volume 2.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary">▶ Rezerviši odmah</button>
+            <button class="btn-icon">
+              <svg
+                width="16"
+                height="16"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="1" />
+                <circle cx="19" cy="12" r="1" />
+                <circle cx="5" cy="12" r="1" />
+              </svg>
+            </button>
+          </div>
+          <div class="hero-dots">
+            <button class="hero-dot active" data-dot="0"></button>
+            <button class="hero-dot" data-dot="1"></button>
+            <button class="hero-dot" data-dot="2"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-slide" data-slide="1">
+        <div class="hero-poster">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/en/thumb/1/1f/Hamnet_film_poster.jpeg/250px-Hamnet_film_poster.jpeg"
+            alt="Hamnet"
+          />
+        </div>
+        <div class="hero-info">
+          <span class="hero-badge">Drama &middot; Istaknuto</span>
+          <h1>Hamnet</h1>
+          <p>
+            Filmska adaptacija svjetski hvaljenog i nagrađivanog romana Hamnet
+            autorice Maggie O'Farrell zakoračuje u područje povijesne fikcije i
+            donosi novu interpretaciju osobne tragedije Williama Shakespearea
+            gubitka 11-godišnjeg sina Hamneta.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary">▶ Rezerviši odmah</button>
+            <button class="btn-icon">
+              <svg
+                width="16"
+                height="16"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="1" />
+                <circle cx="19" cy="12" r="1" />
+                <circle cx="5" cy="12" r="1" />
+              </svg>
+            </button>
+          </div>
+          <div class="hero-dots">
+            <button class="hero-dot" data-dot="0"></button>
+            <button class="hero-dot active" data-dot="1"></button>
+            <button class="hero-dot" data-dot="2"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-slide" data-slide="2">
+        <div class="hero-poster">
+          <img
+            src="https://cinestarcinemas.ba/remote/185.155.226.145/movies/Svadba/svadba_556x800_hr.jpg"
+            alt="Svadba"
+          />
+        </div>
+        <div class="hero-info">
+          <span class="hero-badge">Komedija &middot; Istaknuto</span>
+          <h1>Svadba</h1>
+          <p>
+            Domaća komedija s jednom od najjačih glumačkih postava u novije
+            vrijeme.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary">▶ Rezerviši odmah</button>
+            <button class="btn-icon">
+              <svg
+                width="16"
+                height="16"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="1" />
+                <circle cx="19" cy="12" r="1" />
+                <circle cx="5" cy="12" r="1" />
+              </svg>
+            </button>
+          </div>
+          <div class="hero-dots">
+            <button class="hero-dot" data-dot="0"></button>
+            <button class="hero-dot" data-dot="1"></button>
+            <button class="hero-dot active" data-dot="2"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-nav">
+        <button id="prev-btn" aria-label="Prethodni">
+          <svg
+            width="14"
+            height="14"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <button id="next-btn" aria-label="Sljedeći">
+          <svg
+            width="14"
+            height="14"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <div class="filters-bar">
+      <span class="filters-label">Filteri</span>
+      <div class="filter-chips">
+        <button class="chip active" data-filter="all">Sve</button>
+        <button class="chip" data-filter="akcija">Akcija</button>
+        <button class="chip" data-filter="drama">Drama</button>
+        <button class="chip" data-filter="komedija">Komedija</button>
+        <button class="chip" data-filter="animirani">Animirani</button>
+      </div>
+      <div class="search-wrap">
+        <svg
+          width="14"
+          height="14"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input type="text" placeholder="Pretraga..." id="search-input" />
+      </div>
+    </div>
+
+    <main>
+      <div class="legend">
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #4ade80"></div>
+          Trenutno u kinima
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #60b4e4"></div>
+          Uskoro u kinima
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #6b7280"></div>
+          Više nije u ponudi
+        </div>
+      </div>
+
+      <section class="genre-section" id="akcija">
+        <h2>Akcija</h2>
+        <div class="section-count">5 filmova</div>
+        <div class="movie-grid">
+          <div class="movie-card now" data-genre="akcija">
+            <div class="poster-wrap">
+              <img
+                src="https://resizing.flixster.com/RDZe6rzQh-0nZ3VH718YmvPgvHc=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzdmNjRjOGZkLWMxMzYtNGVlYi1iMzUyLTA0YjdlN2E2N2M2ZS5qcGc="
+                alt="Kill Bill"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">Kill Bill</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  4h 35min
+                </span>
+                <span class="card-rating">★ 8.5</span>
+              </div>
+              <div class="card-status">U kinu</div>
+            </div>
+            <div class="card-overlay">
+              <button class="overlay-btn">Rezerviši</button>
+            </div>
+          </div>
+
+          <div class="movie-card now" data-genre="akcija">
+            <div class="poster-wrap">
+              <img
+                src="https://cinestarcinemas.ba/remote/185.155.226.145/movies/Shelter/shelter_556x800_hr.jpg"
+                alt="Utočište"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">Utočište</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  1h 47min
+                </span>
+                <span class="card-rating">★ 8.5</span>
+              </div>
+              <div class="card-status">U kinu</div>
+            </div>
+            <div class="card-overlay">
+              <button class="overlay-btn">Rezerviši</button>
+            </div>
+          </div>
+
+          <div class="movie-card soon" data-genre="akcija">
+            <div class="poster-wrap">
+              <img
+                src="https://m.media-amazon.com/images/M/MV5BZjUwZjg2ZjAtY2RhZi00YmZjLTlhNGQtOWQwNDk1MjhhM2NhXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                alt="Nemoguća misija 5"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">Nemoguća misija 5</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  2h 49min
+                </span>
+                <span class="card-rating">★ 7.9</span>
+              </div>
+              <div class="card-status">Uskoro</div>
+            </div>
+            <div class="card-overlay">
+              <button class="overlay-btn">Rezerviši</button>
+            </div>
+          </div>
+
+          <div class="movie-card gone" data-genre="akcija">
+            <div class="poster-wrap">
+              <img
+                src="https://m.media-amazon.com/images/M/MV5BOGMwZGJiM2EtMzEwZC00YTYzLWIxNzYtMmJmZWNlZjgxZTMwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                alt="Supermen"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">Supermen</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  2h 9min
+                </span>
+                <span class="card-rating">★ 7.1</span>
+              </div>
+              <div class="card-status">Završeno</div>
+            </div>
+            <div class="card-overlay"></div>
+          </div>
+
+          <div class="movie-card soon" data-genre="akcija">
+            <div class="poster-wrap">
+              <img
+                src="https://cinestarcinemas.ba/remote/185.155.226.145/movies/Last%20Breath/last_breath_556x800_hrvv.jpg"
+                alt="Posljednji udah"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">Posljednji udah</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  2h 05min
+                </span>
+                <span class="card-rating">★ 8.0</span>
+              </div>
+              <div class="card-status">Uskoro</div>
+            </div>
+            <div class="card-overlay">
+              <button class="overlay-btn">Rezerviši</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="genre-section" id="drama">
+        <h2>Drama</h2>
+        <div class="section-count">5 filmova</div>
+        <div class="movie-grid">
+          <div class="movie-card now" data-genre="drama">
+            <div class="poster-wrap">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/en/thumb/1/1f/Hamnet_film_poster.jpeg/250px-Hamnet_film_poster.jpeg"
+                alt="Hamnet"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">Hamnet</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  2h 6min
+                </span>
+                <span class="card-rating">★ 8.5</span>
+              </div>
+              <div class="card-status">U kinu</div>
+            </div>
+            <div class="card-overlay">
+              <button class="overlay-btn">Rezerviši</button>
+            </div>
+          </div>
+
+          <div class="movie-card now" data-genre="drama">
+            <div class="poster-wrap">
+              <img
+                src="https://m.media-amazon.com/images/M/MV5BMzBkZmQ0NjMtNTZlMy00ZjdlLTg5ODUtYWFlNGM0YzE3MTg0XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                alt="Jedna bitka za drugom"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">Jedna bitka za drugom</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  2h 42min
+                </span>
+                <span class="card-rating">★ 8.2</span>
+              </div>
+              <div class="card-status">U kinu</div>
+            </div>
+            <div class="card-overlay">
+              <button class="overlay-btn">Rezerviši</button>
+            </div>
+          </div>
+
+          <div class="movie-card soon" data-genre="drama">
+            <div class="poster-wrap">
+              <img
+                src="https://cinestarcinemas.ba/remote/185.155.226.145/movies/Reminders%20of%20Him/reminders_556x800_bih.jpg"
+                alt="Uspomene na njega"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">Uspomene na njega</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  1h 54min
+                </span>
+                <span class="card-rating">★ 7.8</span>
+              </div>
+              <div class="card-status">Uskoro</div>
+            </div>
+            <div class="card-overlay">
+              <button class="overlay-btn">Rezerviši</button>
+            </div>
+          </div>
+
+          <div class="movie-card gone" data-genre="drama">
+            <div class="poster-wrap">
+              <img
+                src="https://www.journal.hr/wp-content/uploads/2025/09/wuthering-heights_imdb-1080x1350.jpg"
+                alt="Orkanski visovi"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">Orkanski visovi</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  2h 16min
+                </span>
+                <span class="card-rating">★ 7.5</span>
+              </div>
+              <div class="card-status">Završeno</div>
+            </div>
+            <div class="card-overlay"></div>
+          </div>
+
+          <div class="movie-card gone" data-genre="drama">
+            <div class="poster-wrap">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDO-Ki4C3fLL59E_vkmRlg_Voc1X2gdvI-zrw4I7laPot7AMeV1H_ZFZNtADmBhja0Sttz&s=10"
+                alt="Nürnberg"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">Nürnberg</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  2h 28min
+                </span>
+                <span class="card-rating">★ 7.5</span>
+              </div>
+              <div class="card-status">Završeno</div>
+            </div>
+            <div class="card-overlay"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="genre-section" id="komedija">
+        <h2>Komedija</h2>
+        <div class="section-count">5 filmova</div>
+        <div class="movie-grid">
+          <div class="movie-card now" data-genre="komedija">
+            <div class="poster-wrap">
+              <img
+                src="https://imgix.hoyts.com.au/mx/posters/au/the-drama-b0a8213c.jpg"
+                alt="Drama"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">Drama</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  1h 46min
+                </span>
+                <span class="card-rating">★ 8.5</span>
+              </div>
+              <div class="card-status">U kinu</div>
+            </div>
+            <div class="card-overlay">
+              <button class="overlay-btn">Rezerviši</button>
+            </div>
+          </div>
+
+          <div class="movie-card now" data-genre="komedija">
+            <div class="poster-wrap">
+              <img
+                src="https://m.media-amazon.com/images/M/MV5BZmM3ZDU3ODItZmY5Yi00OTQ2LWE5OTctZTA5NDBhMWJkOGY3XkEyXkFqcGc@._V1_.jpg"
+                alt="Djavo nosi Pradu 2"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">Djavo nosi Pradu 2</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  1h 59min
+                </span>
+                <span class="card-rating">★ 8.5</span>
+              </div>
+              <div class="card-status">U kinu</div>
+            </div>
+            <div class="card-overlay">
+              <button class="overlay-btn">Rezerviši</button>
+            </div>
+          </div>
+
+          <div class="movie-card soon" data-genre="komedija">
+            <div class="poster-wrap">
+              <img
+                src="https://cinestarcinemas.ba/remote/185.155.226.145/movies/Svadba/svadba_556x800_hr.jpg"
+                alt="Svadba"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">Svadba</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  1h 37min
+                </span>
+                <span class="card-rating">★ 7.6</span>
+              </div>
+              <div class="card-status">Uskoro</div>
+            </div>
+            <div class="card-overlay">
+              <button class="overlay-btn">Rezerviši</button>
+            </div>
+          </div>
+
+          <div class="movie-card gone" data-genre="komedija">
+            <div class="poster-wrap">
+              <img
+                src="https://m.media-amazon.com/images/M/MV5BOWE1YjcyYWYtNWE5ZC00MzQyLTkzYmEtMjcxYmFhYzE2ZDgyXkEyXkFqcGc@._V1_.jpg"
+                alt="Mamurluk 3"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">Mamurluk 3</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  2h 28min
+                </span>
+                <span class="card-rating">★ 7.2</span>
+              </div>
+              <div class="card-status">Završeno</div>
+            </div>
+            <div class="card-overlay"></div>
+          </div>
+
+          <div class="movie-card gone" data-genre="komedija">
+            <div class="poster-wrap">
+              <img
+                src="https://m.media-amazon.com/images/I/71+1c8cOvsL._AC_UF894,1000_QL80_.jpg"
+                alt="Plavuša s Harvarda"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">Plavuša s Harvarda</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  2h 28min
+                </span>
+                <span class="card-rating">★ 8.2</span>
+              </div>
+              <div class="card-status">Završeno</div>
+            </div>
+            <div class="card-overlay"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="genre-section" id="animirani">
+        <h2>Animirani</h2>
+        <div class="section-count">5 filmova</div>
+        <div class="movie-grid">
+          <div class="movie-card now" data-genre="animirani">
+            <div class="poster-wrap">
+              <img
+                src="https://m.media-amazon.com/images/M/MV5BODczZDkzMDgtYzRjMi00YWNkLWJhNzMtNGNiMzQxNzE1ZDc3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                alt="David"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">David</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  1h 42min
+                </span>
+                <span class="card-rating">★ 8.7</span>
+              </div>
+              <div class="card-status">U kinu</div>
+            </div>
+            <div class="card-overlay">
+              <button class="overlay-btn">Rezerviši</button>
+            </div>
+          </div>
+
+          <div class="movie-card now" data-genre="animirani">
+            <div class="poster-wrap">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/en/b/bf/The_Super_Mario_Galaxy_Movie_poster.jpeg"
+                alt="Super Mario Galaktički Film"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">Super Mario Galaktički Film</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  1h 30min
+                </span>
+                <span class="card-rating">★ 8.3</span>
+              </div>
+              <div class="card-status">U kinu</div>
+            </div>
+            <div class="card-overlay">
+              <button class="overlay-btn">Rezerviši</button>
+            </div>
+          </div>
+
+          <div class="movie-card soon" data-genre="animirani">
+            <div class="poster-wrap">
+              <img
+                src="https://cineplexxpalas.ba/images/2026/01/18/_spmedia_thumbs/Skakutavci-p.jpg"
+                alt="Skakutavci"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">Skakutavci</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  1h 50min
+                </span>
+                <span class="card-rating">★ 8.1</span>
+              </div>
+              <div class="card-status">Uskoro</div>
+            </div>
+            <div class="card-overlay">
+              <button class="overlay-btn">Rezerviši</button>
+            </div>
+          </div>
+
+          <div class="movie-card gone" data-genre="animirani">
+            <div class="poster-wrap">
+              <img
+                src="https://cinestarcinemas.ba/remote/185.155.226.145/movies/Goat/goat_556x800_hr.jpg"
+                alt="GOAT: Okus pobjede"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">GOAT: Okus pobjede</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  1h 25min
+                </span>
+                <span class="card-rating">★ 7.4</span>
+              </div>
+              <div class="card-status">Završeno</div>
+            </div>
+            <div class="card-overlay"></div>
+          </div>
+
+          <div class="movie-card gone" data-genre="animirani">
+            <div class="poster-wrap">
+              <img
+                src="https://static.wikia.nocookie.net/dubs/images/0/0a/Zootropola-2-819x1024.jpg/revision/latest?cb=20251209092902&path-prefix=hr"
+                alt="Zootropola 2"
+              />
+            </div>
+            <div class="card-info">
+              <div class="card-title">Zootropola 2</div>
+              <div class="card-meta">
+                <span class="card-duration">
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  1h 49min
+                </span>
+                <span class="card-rating">★ 9.4</span>
+              </div>
+              <div class="card-status">Završeno</div>
+            </div>
+            <div class="card-overlay"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const slides = document.querySelectorAll(".hero-slide");
+      let current = 0;
+
+      function goTo(idx) {
+        slides[current].classList.remove("active");
+        current = (idx + slides.length) % slides.length;
+        slides[current].classList.add("active");
+      }
+
+      document
+        .getElementById("prev-btn")
+        .addEventListener("click", () => goTo(current - 1));
+      document
+        .getElementById("next-btn")
+        .addEventListener("click", () => goTo(current + 1));
+
+      document.querySelectorAll(".hero-dot").forEach((dot) => {
+        dot.addEventListener("click", () => goTo(+dot.dataset.dot));
+      });
+
+      setInterval(() => goTo(current + 1), 5000);
+
+      const chips = document.querySelectorAll(".chip");
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          chips.forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          filterMovies(
+            chip.dataset.filter,
+            document.getElementById("search-input").value,
+          );
+        });
+      });
+
+      document.getElementById("search-input").addEventListener("input", (e) => {
+        const activeChip = document.querySelector(".chip.active");
+        filterMovies(
+          activeChip ? activeChip.dataset.filter : "all",
+          e.target.value,
+        );
+      });
+
+      function filterMovies(genre, query = "") {
+        const q = query.toLowerCase().trim();
+        document.querySelectorAll(".movie-card").forEach((card) => {
+          const g = card.dataset.genre;
+          const title = card
+            .querySelector(".card-title")
+            .textContent.toLowerCase();
+          const matchGenre = genre === "all" || g === genre;
+          const matchSearch = !q || title.includes(q);
+          card.style.display = matchGenre && matchSearch ? "" : "none";
+        });
+
+        document.querySelectorAll(".genre-section").forEach((section) => {
+          const visible = [...section.querySelectorAll(".movie-card")].some(
+            (c) => c.style.display !== "none",
+          );
+          section.style.display = visible ? "" : "none";
+        });
+      }
+    </script>
+  </body>
+</html>
