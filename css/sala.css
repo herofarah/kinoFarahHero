@@ -1,0 +1,455 @@
+:root {
+  --bg: #f0f4f8;
+  --surface: #ffffff;
+  --surface2: #e8edf3;
+  --accent: #c9952a;
+  --accent2: #c0392b;
+  --text: #1a1d26;
+  --muted: #5a6478;
+  --border: rgba(0, 0, 0, 0.09);
+  --nav-h: 64px;
+  --radius: 10px;
+
+  /* Seat colours */
+  --seat-free: #22c55e; /* green  */
+  --seat-taken: #ef4444; /* red    */
+  --seat-selected: #9ca3af; /* gray   */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-width: 300px;
+  min-height: 100vh;
+}
+
+/* ── NAV ─────────────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-h);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+}
+.nav-logo {
+  font-family: "Bebas Neue", cursive;
+  font-size: 1.6rem;
+  letter-spacing: 3px;
+  color: var(--accent);
+  text-decoration: none;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+nav ul li a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+nav ul li a:hover,
+nav ul li a.active {
+  color: var(--text);
+  background: rgba(201, 149, 42, 0.1);
+}
+nav ul li a.active {
+  color: var(--accent);
+}
+
+/* ── MAIN LAYOUT ────────────────────────────────────── */
+main {
+  margin-top: var(--nav-h);
+  padding: 40px 32px 60px;
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── SALA PANEL ─────────────────────────────────────── */
+.sala-panel {
+  /* Shrink to content width so the grid doesn't feel lost */
+  flex: 0 1 auto;
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  padding: 32px 36px 28px;
+}
+
+.sala-title {
+  font-family: "Bebas Neue", cursive;
+  font-size: 2rem;
+  letter-spacing: 3px;
+  color: var(--text);
+  margin-bottom: 28px;
+}
+
+/* ── SCREEN ─────────────────────────────────────────── */
+.screen-wrap {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.screen-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.screen {
+  /* Width tied to the seat-grid width: 10 seats × 38px + 9 gaps × 7px = 443px */
+  width: 380px;
+  height: 14px;
+  margin: 0 auto 0 44px; /* 44px = row-label offset */
+  background: linear-gradient(to bottom, #c0c8d4 0%, #e8edf3 100%);
+  border-radius: 60% 60% 0 0 / 100% 100% 0 0;
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* ── SEATS HEADING ──────────────────────────────────── */
+.seats-heading {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+/* ── SEAT GRID ──────────────────────────────────────── */
+.seat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.row-label {
+  font-family: "Bebas Neue", cursive;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  color: var(--muted);
+  width: 28px;
+  flex-shrink: 0;
+  text-align: right;
+  padding-right: 8px;
+}
+
+.seats {
+  display: flex;
+  gap: 7px;
+}
+
+/* ── INDIVIDUAL SEAT ────────────────────────────────── */
+.seat {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px 6px 5px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #fff;
+  cursor: default;
+  flex-shrink: 0;
+  position: relative;
+  transition: transform 0.15s;
+  /* subtle seat-back shadow */
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+}
+
+.seat.free {
+  background: var(--seat-free);
+  color: #fff;
+}
+.seat.taken {
+  background: var(--seat-taken);
+  color: #fff;
+}
+.seat.selected {
+  background: var(--seat-selected);
+  color: #fff;
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.18),
+    0 0 0 2px rgba(156, 163, 175, 0.5);
+  transform: scale(1.07);
+}
+
+/* ── LEGEND ─────────────────────────────────────────── */
+.legend {
+  display: flex;
+  gap: 24px;
+  margin-top: 28px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.legend-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px 5px 3px 3px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+}
+.legend-swatch.free {
+  background: var(--seat-free);
+}
+.legend-swatch.taken {
+  background: var(--seat-taken);
+}
+.legend-swatch.selected {
+  background: var(--seat-selected);
+}
+
+/* ── SUMMARY PANEL ──────────────────────────────────── */
+.summary-panel {
+  width: 230px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  /* Align to top of sala-panel */
+  align-self: flex-start;
+}
+
+.summary-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.summary-block {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+.summary-block strong {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.summary-seats-list {
+  list-style: none;
+}
+.summary-seats-list li {
+  font-size: 0.85rem;
+  color: var(--text);
+  padding: 2px 0;
+}
+.summary-seats-list li::before {
+  content: "–";
+  margin-right: 6px;
+  color: var(--accent);
+}
+
+.summary-price {
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.summary-price span:first-child {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.price-val {
+  font-family: "Bebas Neue", cursive;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+
+.btn-confirm {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 13px 0;
+  border-radius: 6px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    opacity 0.2s,
+    transform 0.15s;
+  width: 100%;
+}
+.btn-confirm:hover {
+  opacity: 0.87;
+  transform: translateY(-1px);
+}
+
+.btn-back {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid #d0d8e4;
+  padding: 10px 0;
+  border-radius: 6px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+}
+.btn-back:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Film chip */
+.film-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #4b1b70 0%, #2e1045 100%);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.film-chip-poster {
+  width: 36px;
+  height: 50px;
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #2a2d38;
+}
+.film-chip-info {
+  flex: 1;
+  min-width: 0;
+}
+.film-chip-title {
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: #f0f0f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.film-chip-meta {
+  font-size: 0.7rem;
+  color: rgba(201, 149, 42, 0.9);
+  margin-top: 2px;
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────── */
+@media (max-width: 860px) {
+  main {
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 40px;
+  }
+  .summary-panel {
+    width: 100%;
+    max-width: 480px;
+  }
+  .screen {
+    margin-left: 28px;
+  }
+}
+@media (max-width: 540px) {
+  nav {
+    flex-direction: column;
+    height: auto;
+    padding: 16px 20px;
+    gap: 12px;
+    position: relative;
+  }
+  nav ul {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+  main {
+    margin-top: 0;
+  }
+  .seat {
+    width: 28px;
+    height: 28px;
+    font-size: 0.52rem;
+  }
+  .seats {
+    gap: 5px;
+  }
+  .sala-panel {
+    padding: 20px 16px 20px;
+  }
+  .screen {
+    width: 290px;
+  }
+}
