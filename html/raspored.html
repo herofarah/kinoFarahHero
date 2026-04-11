@@ -33,15 +33,11 @@
     </main>
 
     <script>
-        // 1. Postavljanje dinamičkog datuma
         const dateElement = document.getElementById("live-date-text");
         const today = new Date();
         const options = { day: "2-digit", month: "2-digit", year: "numeric" };
         const formattedDate = today.toLocaleDateString("de-DE", options);
         dateElement.innerText = `DANAS ${formattedDate} U PROJEKCIJI`;
-
-        // 2. Podaci o filmovima sa tačno definisanim terminima
-        // Samo 'activeTime' će biti klikabilan
         const movies = [
             {
                 title: "Kill Bill",
@@ -84,14 +80,11 @@
                 isFull: true,
             },
         ];
-
-        // Lista svih mogućih termina (da bi grid izgledao popunjeno)
         const allPossibleTimes = ["14:00", "16:15", "18:00", "20:30", "21:00"];
         const container = document.getElementById("schedule-container");
 
         movies.forEach((movie) => {
             const movieCard = document.createElement("div");
-            // Dodajemo klasu 'card-full' cijeloj kartici ako je rasprodato (za opcionalni sivi efekat)
             movieCard.className = `schedule-card ${movie.isFull ? 'card-full' : ''}`;
 
             let buttonsHTML = allPossibleTimes

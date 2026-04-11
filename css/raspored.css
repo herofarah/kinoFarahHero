@@ -133,12 +133,10 @@
     font-weight: 400;
 }
 
-/* Crveni FULL bedž pored imena filma */
 .badge-full {
     background: #ef4444;
     color: white;
     font-family: "Bebas Neue", cursive;
-    /* Ili sans-serif ako nemaš Bebas */
     font-size: 0.75rem;
     padding: 2px 8px;
     border-radius: 4px;
@@ -148,7 +146,6 @@
     vertical-align: middle;
 }
 
-/* Opcionalno: malo "ugasi" karticu koja je full da se vidi razlika */
 .card-full img {
     filter: grayscale(0.5);
     opacity: 0.8;
@@ -156,7 +153,6 @@
 
 .card-full .time-btn.disabled {
     border: 1px dashed #ef4444;
-    /* Crveni isprekidani rub za popunjene termine */
     color: #ef4444;
 }
 

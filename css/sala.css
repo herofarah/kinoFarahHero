@@ -10,13 +10,9 @@
   --nav-h: 64px;
   --radius: 10px;
 
-  /* Seat colours */
   --seat-free: #22c55e;
-  /* green  */
   --seat-taken: #ef4444;
-  /* red    */
   --seat-selected: #9ca3af;
-  /* gray   */
 }
 
 *,
@@ -34,8 +30,6 @@ body {
   min-width: 300px;
   min-height: 100vh;
 }
-
-/* ── NAV ─────────────────────────────────────────────── */
 nav {
   position: fixed;
   top: 0;
@@ -91,7 +85,6 @@ nav ul li a.active {
   color: var(--accent);
 }
 
-/* ── MAIN LAYOUT ────────────────────────────────────── */
 main {
   margin-top: var(--nav-h);
   padding: 40px 32px 60px;
@@ -104,9 +97,7 @@ main {
   margin-right: auto;
 }
 
-/* ── SALA PANEL ─────────────────────────────────────── */
 .sala-panel {
-  /* Shrink to content width so the grid doesn't feel lost */
   flex: 0 1 auto;
   background: var(--surface);
   border-radius: var(--radius);
@@ -122,34 +113,29 @@ main {
   color: var(--text);
   margin-bottom: 28px;
 }
-/* Kontejner u kojem se nalazi sala */
 .sala-card {
     background: var(--surface);
     border-radius: var(--radius);
     border: 1px solid var(--border);
     padding: 40px;
     
-    /* FIKSNE DIMENZIJE: Prilagodi ih prema tvojoj najvećoj sali */
     width: 100%;
     max-width: 850px; 
     min-height: 550px; 
     
-    /* Centriranje */
     margin: 40px auto;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center; /* Drži sjedala u sredini ako ih ima manje */
+    justify-content: center;
 }
 
-/* Wrapper za sjedala unutar kartice */
 .seats-wrapper {
     display: grid;
     gap: 10px;
-    justify-content: center; /* Centriranje manjih sala unutar fiksnog prostora */
+    justify-content: center; 
 }
 
-/* ── SCREEN ─────────────────────────────────────────── */
 .screen-wrap {
   text-align: center;
   margin-bottom: 28px;
@@ -165,17 +151,13 @@ main {
 }
 
 .screen {
-  /* Width tied to the seat-grid width: 10 seats × 38px + 9 gaps × 7px = 443px */
   width: 380px;
   height: 14px;
   margin: 0 auto 0 44px;
-  /* 44px = row-label offset */
   background: linear-gradient(to bottom, #c0c8d4 0%, #e8edf3 100%);
   border-radius: 60% 60% 0 0 / 100% 100% 0 0;
   box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.1);
 }
-
-/* ── SEATS HEADING ──────────────────────────────────── */
 .seats-heading {
   font-size: 0.72rem;
   font-weight: 700;
@@ -185,8 +167,6 @@ main {
   text-align: center;
   margin-bottom: 18px;
 }
-
-/* ── SEAT GRID ──────────────────────────────────────── */
 .seat-grid {
   display: flex;
   flex-direction: column;
@@ -215,7 +195,6 @@ main {
   gap: 7px;
 }
 
-/* ── INDIVIDUAL SEAT ────────────────────────────────── */
 .seat {
   width: 36px;
   height: 36px;
@@ -231,7 +210,6 @@ main {
   flex-shrink: 0;
   position: relative;
   transition: transform 0.15s;
-  /* subtle seat-back shadow */
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
 }
 
@@ -254,7 +232,6 @@ main {
   transform: scale(1.07);
 }
 
-/* ── LEGEND ─────────────────────────────────────────── */
 .legend {
   display: flex;
   gap: 24px;
@@ -293,7 +270,6 @@ main {
   background: var(--seat-selected);
 }
 
-/* ── SUMMARY PANEL ──────────────────────────────────── */
 .summary-panel {
   width: 230px;
   flex-shrink: 0;
@@ -305,7 +281,6 @@ main {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  /* Align to top of sala-panel */
   align-self: flex-start;
 }
 
@@ -424,7 +399,6 @@ main {
   color: var(--accent);
 }
 
-/* Film chip */
 .film-chip {
   display: flex;
   align-items: center;
@@ -463,7 +437,6 @@ main {
   margin-top: 2px;
 }
 
-/* ── RESPONSIVE ─────────────────────────────────────── */
 @media (max-width: 860px) {
   main {
     flex-direction: column;
