@@ -72,11 +72,13 @@ nav ul li a {
     color 0.2s,
     background 0.2s;
 }
+
 nav ul li a:hover,
 nav ul li a.active {
   color: var(--text);
   background: rgba(201, 149, 42, 0.1);
 }
+
 nav ul li a.active {
   color: var(--accent);
 }
@@ -100,6 +102,7 @@ nav ul li a.active {
   padding: 32px 48px;
   animation: fadeIn 0.5s ease;
 }
+
 .hero-slide.active {
   display: flex;
 }
@@ -109,6 +112,7 @@ nav ul li a.active {
     opacity: 0;
     transform: translateX(20px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -127,12 +131,14 @@ nav ul li a.active {
   align-items: center;
   justify-content: center;
 }
+
 .hero-poster img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
+
 .hero-poster .ph {
   width: 100%;
   height: 100%;
@@ -142,15 +148,18 @@ nav ul li a.active {
   justify-content: center;
   position: relative;
 }
+
 .hero-poster .ph::before,
 .hero-poster .ph::after {
   content: "";
   position: absolute;
   border: 2px solid rgba(255, 255, 255, 0.12);
 }
+
 .hero-poster .ph::before {
   inset: 0;
 }
+
 .hero-poster .ph::after {
   top: 50%;
   left: 50%;
@@ -158,25 +167,22 @@ nav ul li a.active {
   height: 100%;
   transform: translate(-50%, -50%);
   background:
-    linear-gradient(
-      to bottom right,
+    linear-gradient(to bottom right,
       transparent calc(50% - 1px),
       rgba(255, 255, 255, 0.12) calc(50% - 1px),
       rgba(255, 255, 255, 0.12) calc(50% + 1px),
-      transparent calc(50% + 1px)
-    ),
-    linear-gradient(
-      to bottom left,
+      transparent calc(50% + 1px)),
+    linear-gradient(to bottom left,
       transparent calc(50% - 1px),
       rgba(255, 255, 255, 0.12) calc(50% - 1px),
       rgba(255, 255, 255, 0.12) calc(50% + 1px),
-      transparent calc(50% + 1px)
-    );
+      transparent calc(50% + 1px));
 }
 
 .hero-info {
   flex: 1;
 }
+
 .hero-badge {
   display: inline-block;
   font-size: 0.7rem;
@@ -190,6 +196,7 @@ nav ul li a.active {
   border-radius: 4px;
   margin-bottom: 12px;
 }
+
 .hero-info h1 {
   font-family: "Bebas Neue", cursive;
   font-size: 3rem;
@@ -198,6 +205,7 @@ nav ul li a.active {
   margin-bottom: 12px;
   color: #f0f0f0;
 }
+
 .hero-info p {
   color: #a0a8b8;
   font-size: 0.95rem;
@@ -205,6 +213,7 @@ nav ul li a.active {
   max-width: 480px;
   margin-bottom: 28px;
 }
+
 .hero-actions {
   display: flex;
   gap: 12px;
@@ -227,6 +236,7 @@ nav ul li a.active {
     opacity 0.2s,
     transform 0.15s;
 }
+
 .btn-primary:hover {
   opacity: 0.85;
   transform: translateY(-1px);
@@ -245,6 +255,7 @@ nav ul li a.active {
   cursor: pointer;
   transition: background 0.2s;
 }
+
 .btn-icon:hover {
   background: rgba(255, 255, 255, 0.15);
 }
@@ -254,6 +265,7 @@ nav ul li a.active {
   gap: 8px;
   margin-top: 24px;
 }
+
 .hero-dot {
   width: 8px;
   height: 8px;
@@ -265,6 +277,7 @@ nav ul li a.active {
     transform 0.2s;
   border: none;
 }
+
 .hero-dot.active {
   background: var(--accent);
   transform: scale(1.3);
@@ -277,6 +290,7 @@ nav ul li a.active {
   display: flex;
   gap: 8px;
 }
+
 .hero-nav button {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -290,6 +304,7 @@ nav ul li a.active {
   cursor: pointer;
   transition: background 0.2s;
 }
+
 .hero-nav button:hover {
   background: rgba(255, 255, 255, 0.18);
 }
@@ -338,10 +353,12 @@ nav ul li a.active {
   cursor: pointer;
   transition: all 0.2s;
 }
+
 .chip:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
+
 .chip.active {
   background: var(--accent);
   border-color: var(--accent);
@@ -358,6 +375,7 @@ nav ul li a.active {
   padding: 7px 14px;
   margin-left: auto;
 }
+
 .search-wrap input {
   background: transparent;
   border: none;
@@ -367,9 +385,11 @@ nav ul li a.active {
   font-size: 0.85rem;
   width: 160px;
 }
+
 .search-wrap input::placeholder {
   color: var(--muted);
 }
+
 .search-wrap svg {
   color: var(--muted);
   flex-shrink: 0;
@@ -385,6 +405,7 @@ main {
   margin-bottom: 32px;
   flex-wrap: wrap;
 }
+
 .legend-item {
   display: flex;
   align-items: center;
@@ -392,6 +413,7 @@ main {
   font-size: 0.8rem;
   color: var(--muted);
 }
+
 .legend-dot {
   width: 12px;
   height: 12px;
@@ -402,6 +424,7 @@ main {
 .genre-section {
   margin-bottom: 48px;
 }
+
 .genre-section h2 {
   font-family: "Bebas Neue", cursive;
   font-size: 2rem;
@@ -412,12 +435,14 @@ main {
   gap: 12px;
   color: var(--text);
 }
+
 .genre-section h2::after {
   content: "";
   flex: 1;
   height: 1px;
   background: var(--border);
 }
+
 .genre-section .section-count {
   font-family: "DM Sans", sans-serif;
   font-size: 0.75rem;
@@ -444,6 +469,7 @@ main {
   cursor: pointer;
   position: relative;
 }
+
 .movie-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
@@ -454,18 +480,23 @@ main {
   border-left: 4px solid #22c55e;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
 }
+
 .movie-card.now .card-info {
   background: #ffffff;
 }
+
 .movie-card.now .card-title {
   color: #1a1d26;
 }
+
 .movie-card.now .card-meta {
   color: #5a6478;
 }
+
 .movie-card.now .card-rating {
   color: #c9952a;
 }
+
 .movie-card.now .card-status {
   color: #16a34a;
 }
@@ -475,18 +506,23 @@ main {
   border-left: 4px solid #38a8d8;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
 }
+
 .movie-card.soon .card-info {
   background: powderblue;
 }
+
 .movie-card.soon .card-title {
   color: #1a2a38;
 }
+
 .movie-card.soon .card-meta {
   color: #2e5470;
 }
+
 .movie-card.soon .card-rating {
   color: #c9952a;
 }
+
 .movie-card.soon .card-status {
   color: #0369a1;
 }
@@ -497,21 +533,27 @@ main {
   filter: grayscale(45%);
   opacity: 0.78;
 }
+
 .movie-card.gone .card-info {
   background: #b0b8c4;
 }
+
 .movie-card.gone .card-title {
   color: #2e3440;
 }
+
 .movie-card.gone .card-meta {
   color: #4a5568;
 }
+
 .movie-card.gone .card-rating {
   color: #5a6478;
 }
+
 .movie-card.gone .card-status {
   color: #4a5568;
 }
+
 .movie-card.gone:hover {
   transform: none;
   box-shadow: none;
@@ -524,6 +566,7 @@ main {
   position: relative;
   overflow: hidden;
 }
+
 .poster-wrap img {
   width: 100%;
   height: 100%;
@@ -531,6 +574,7 @@ main {
   display: block;
   transition: transform 0.35s;
 }
+
 .movie-card:hover .poster-wrap img {
   transform: scale(1.04);
 }
@@ -544,26 +588,24 @@ main {
   justify-content: center;
   position: relative;
 }
+
 .poster-ph::before {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      to bottom right,
+    linear-gradient(to bottom right,
       transparent calc(50% - 0.5px),
       rgba(0, 0, 0, 0.08) calc(50% - 0.5px),
       rgba(0, 0, 0, 0.08) calc(50% + 0.5px),
-      transparent calc(50% + 0.5px)
-    ),
-    linear-gradient(
-      to bottom left,
+      transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom left,
       transparent calc(50% - 0.5px),
       rgba(0, 0, 0, 0.08) calc(50% - 0.5px),
       rgba(0, 0, 0, 0.08) calc(50% + 0.5px),
-      transparent calc(50% + 0.5px)
-    );
+      transparent calc(50% + 0.5px));
 }
+
 .poster-ph::after {
   content: "";
   position: absolute;
@@ -574,6 +616,7 @@ main {
 .card-info {
   padding: 12px 14px;
 }
+
 .card-title {
   font-size: 0.9rem;
   font-weight: 600;
@@ -582,23 +625,27 @@ main {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 .card-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 0.75rem;
 }
+
 .card-duration {
   display: flex;
   align-items: center;
   gap: 4px;
 }
+
 .card-rating {
   display: flex;
   align-items: center;
   gap: 4px;
   font-weight: 600;
 }
+
 .card-status {
   font-size: 0.65rem;
   font-weight: 700;
@@ -619,9 +666,11 @@ main {
   opacity: 0;
   transition: opacity 0.25s;
 }
+
 .movie-card:hover .card-overlay {
   opacity: 1;
 }
+
 .overlay-btn {
   background: var(--accent);
   color: #fff;
@@ -636,14 +685,17 @@ main {
   cursor: pointer;
   transition: opacity 0.2s;
 }
+
 .overlay-btn:hover {
   opacity: 0.85;
 }
+
 .overlay-btn.ghost {
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.4);
   color: #fff;
 }
+
 .overlay-btn.ghost:hover {
   background: rgba(255, 255, 255, 0.12);
 }
@@ -653,26 +705,32 @@ main {
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   }
 }
+
 @media (max-width: 800px) {
   .movie-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+
   .hero {
     height: auto;
   }
+
   .hero-slide {
     flex-direction: column;
     padding: 24px;
     height: auto;
   }
+
   .hero-poster {
     width: 140px;
     height: 190px;
   }
+
   .hero-info h1 {
     font-size: 2rem;
   }
 }
+
 @media (max-width: 600px) {
   nav {
     flex-direction: column;
@@ -681,25 +739,31 @@ main {
     gap: 12px;
     position: relative;
   }
+
   nav ul {
     flex-direction: column;
     align-items: flex-start;
     width: 100%;
   }
+
   main {
     padding: 24px 16px 40px;
   }
+
   .filters-bar {
     padding: 12px 16px;
     position: static;
   }
+
   .hero {
     margin-top: 0;
   }
+
   .hero-nav {
     right: 16px;
   }
 }
+
 @media (max-width: 300px) {
   .movie-grid {
     grid-template-columns: 1fr;

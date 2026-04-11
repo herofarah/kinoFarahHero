@@ -11,9 +11,12 @@
   --radius: 10px;
 
   /* Seat colours */
-  --seat-free: #22c55e; /* green  */
-  --seat-taken: #ef4444; /* red    */
-  --seat-selected: #9ca3af; /* gray   */
+  --seat-free: #22c55e;
+  /* green  */
+  --seat-taken: #ef4444;
+  /* red    */
+  --seat-selected: #9ca3af;
+  /* gray   */
 }
 
 *,
@@ -48,6 +51,7 @@ nav {
   justify-content: space-between;
   padding: 0 32px;
 }
+
 .nav-logo {
   font-family: "Bebas Neue", cursive;
   font-size: 1.6rem;
@@ -55,12 +59,14 @@ nav {
   color: var(--accent);
   text-decoration: none;
 }
+
 nav ul {
   list-style: none;
   display: flex;
   gap: 8px;
   align-items: center;
 }
+
 nav ul li a {
   text-decoration: none;
   color: var(--muted);
@@ -74,11 +80,13 @@ nav ul li a {
     color 0.2s,
     background 0.2s;
 }
+
 nav ul li a:hover,
 nav ul li a.active {
   color: var(--text);
   background: rgba(201, 149, 42, 0.1);
 }
+
 nav ul li a.active {
   color: var(--accent);
 }
@@ -114,12 +122,39 @@ main {
   color: var(--text);
   margin-bottom: 28px;
 }
+/* Kontejner u kojem se nalazi sala */
+.sala-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 40px;
+    
+    /* FIKSNE DIMENZIJE: Prilagodi ih prema tvojoj najvećoj sali */
+    width: 100%;
+    max-width: 850px; 
+    min-height: 550px; 
+    
+    /* Centriranje */
+    margin: 40px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Drži sjedala u sredini ako ih ima manje */
+}
+
+/* Wrapper za sjedala unutar kartice */
+.seats-wrapper {
+    display: grid;
+    gap: 10px;
+    justify-content: center; /* Centriranje manjih sala unutar fiksnog prostora */
+}
 
 /* ── SCREEN ─────────────────────────────────────────── */
 .screen-wrap {
   text-align: center;
   margin-bottom: 28px;
 }
+
 .screen-label {
   font-size: 0.7rem;
   font-weight: 700;
@@ -128,11 +163,13 @@ main {
   color: var(--muted);
   margin-bottom: 10px;
 }
+
 .screen {
   /* Width tied to the seat-grid width: 10 seats × 38px + 9 gaps × 7px = 443px */
   width: 380px;
   height: 14px;
-  margin: 0 auto 0 44px; /* 44px = row-label offset */
+  margin: 0 auto 0 44px;
+  /* 44px = row-label offset */
   background: linear-gradient(to bottom, #c0c8d4 0%, #e8edf3 100%);
   border-radius: 60% 60% 0 0 / 100% 100% 0 0;
   box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.1);
@@ -202,10 +239,12 @@ main {
   background: var(--seat-free);
   color: #fff;
 }
+
 .seat.taken {
   background: var(--seat-taken);
   color: #fff;
 }
+
 .seat.selected {
   background: var(--seat-selected);
   color: #fff;
@@ -223,6 +262,7 @@ main {
   justify-content: center;
   flex-wrap: wrap;
 }
+
 .legend-item {
   display: flex;
   align-items: center;
@@ -233,18 +273,22 @@ main {
   text-transform: uppercase;
   color: var(--muted);
 }
+
 .legend-swatch {
   width: 22px;
   height: 22px;
   border-radius: 5px 5px 3px 3px;
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
 }
+
 .legend-swatch.free {
   background: var(--seat-free);
 }
+
 .legend-swatch.taken {
   background: var(--seat-taken);
 }
+
 .legend-swatch.selected {
   background: var(--seat-selected);
 }
@@ -280,6 +324,7 @@ main {
   line-height: 1.7;
   color: var(--text);
 }
+
 .summary-block strong {
   display: block;
   font-size: 0.68rem;
@@ -289,14 +334,17 @@ main {
   color: var(--muted);
   margin-bottom: 6px;
 }
+
 .summary-seats-list {
   list-style: none;
 }
+
 .summary-seats-list li {
   font-size: 0.85rem;
   color: var(--text);
   padding: 2px 0;
 }
+
 .summary-seats-list li::before {
   content: "–";
   margin-right: 6px;
@@ -311,6 +359,7 @@ main {
   align-items: center;
   justify-content: space-between;
 }
+
 .summary-price span:first-child {
   font-size: 0.75rem;
   font-weight: 600;
@@ -318,6 +367,7 @@ main {
   text-transform: uppercase;
   color: var(--muted);
 }
+
 .price-val {
   font-family: "Bebas Neue", cursive;
   font-size: 1.4rem;
@@ -342,6 +392,7 @@ main {
     transform 0.15s;
   width: 100%;
 }
+
 .btn-confirm:hover {
   opacity: 0.87;
   transform: translateY(-1px);
@@ -367,6 +418,7 @@ main {
   text-decoration: none;
   display: block;
 }
+
 .btn-back:hover {
   border-color: var(--accent);
   color: var(--accent);
@@ -381,6 +433,7 @@ main {
   border-radius: 8px;
   padding: 12px 14px;
 }
+
 .film-chip-poster {
   width: 36px;
   height: 50px;
@@ -389,10 +442,12 @@ main {
   flex-shrink: 0;
   background: #2a2d38;
 }
+
 .film-chip-info {
   flex: 1;
   min-width: 0;
 }
+
 .film-chip-title {
   font-weight: 600;
   font-size: 0.82rem;
@@ -401,6 +456,7 @@ main {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 .film-chip-meta {
   font-size: 0.7rem;
   color: rgba(201, 149, 42, 0.9);
@@ -414,14 +470,17 @@ main {
     align-items: center;
     padding: 24px 16px 40px;
   }
+
   .summary-panel {
     width: 100%;
     max-width: 480px;
   }
+
   .screen {
     margin-left: 28px;
   }
 }
+
 @media (max-width: 540px) {
   nav {
     flex-direction: column;
@@ -430,25 +489,31 @@ main {
     gap: 12px;
     position: relative;
   }
+
   nav ul {
     flex-direction: column;
     align-items: flex-start;
     width: 100%;
   }
+
   main {
     margin-top: 0;
   }
+
   .seat {
     width: 28px;
     height: 28px;
     font-size: 0.52rem;
   }
+
   .seats {
     gap: 5px;
   }
+
   .sala-panel {
     padding: 20px 16px 20px;
   }
+
   .screen {
     width: 290px;
   }

@@ -1,0 +1,179 @@
+:root {
+    --bg: #f0f4f8;
+    --surface: #ffffff;
+    --surface2: #e8edf3;
+    --accent: #c9952a;
+    --accent2: #c0392b;
+    --text: #1a1d26;
+    --muted: #5a6478;
+    --border: rgba(0, 0, 0, 0.09);
+    --nav-h: 64px;
+    --radius: 10px;
+}
+
+.schedule-main {
+    margin-top: var(--nav-h);
+    padding: 40px 32px 60px;
+    background: var(--bg);
+    min-height: calc(100vh - var(--nav-h));
+    color: var(--text);
+    font-family: "DM Sans", sans-serif;
+}
+
+.schedule-header {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.schedule-header h1 {
+    font-family: "Bebas Neue", cursive;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.schedule-header h1::before,
+.schedule-header h1::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 100px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.schedule-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.schedule-card {
+    display: flex;
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition:
+        transform 0.25s,
+        box-shadow 0.25s;
+    align-items: center;
+}
+
+.schedule-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.schedule-card img {
+    width: 110px;
+    height: 150px;
+    object-fit: cover;
+    border-right: 1px solid var(--border);
+}
+
+.schedule-info {
+    padding: 20px 32px;
+    flex-grow: 1;
+}
+
+.schedule-info h3 {
+    font-family: "DM Sans", sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--text);
+}
+
+.time-grid {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.time-btn {
+    background: var(--surface2);
+    border: 1px solid #d0d8e4;
+    color: var(--text);
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+
+.time-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.time-btn.disabled {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: #bdc3c7;
+    cursor: not-allowed;
+    pointer-events: none;
+    font-weight: 400;
+}
+
+/* Crveni FULL bedž pored imena filma */
+.badge-full {
+    background: #ef4444;
+    color: white;
+    font-family: "Bebas Neue", cursive;
+    /* Ili sans-serif ako nemaš Bebas */
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 10px;
+    letter-spacing: 1px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Opcionalno: malo "ugasi" karticu koja je full da se vidi razlika */
+.card-full img {
+    filter: grayscale(0.5);
+    opacity: 0.8;
+}
+
+.card-full .time-btn.disabled {
+    border: 1px dashed #ef4444;
+    /* Crveni isprekidani rub za popunjene termine */
+    color: #ef4444;
+}
+
+@media (max-width: 600px) {
+    .schedule-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .schedule-card img {
+        width: 100%;
+        height: 200px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .schedule-info {
+        padding: 16px;
+    }
+}

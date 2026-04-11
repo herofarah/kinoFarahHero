@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="bs">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineHero – Raspored Projekcija</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../css/filmovi.css" />
+    <link rel="stylesheet" href="../css/raspored.css" />
+</head>
+
+<body>
+    <nav>
+        <a class="nav-logo" href="filmovi.html">🎬 CineHero</a>
+        <ul>
+            <li><a href="filmovi.html">Filmovi</a></li>
+            <li><a href="raspored.html" class="active">Raspored</a></li>
+            <li><a href="sala.html">Sala</a></li>
+        </ul>
+    </nav>
+
+    <main class="schedule-main">
+        <header class="schedule-header">
+            <h1 id="live-date-text">U PROJEKCIJI DANAS</h1>
+            <p class="subtitle">
+                Odaberite termin i rezervišite svoje mjesto na vrijeme.
+            </p>
+        </header>
+
+        <section class="schedule-grid" id="schedule-container"></section>
+    </main>
+
+    <script>
+        // 1. Postavljanje dinamičkog datuma
+        const dateElement = document.getElementById("live-date-text");
+        const today = new Date();
+        const options = { day: "2-digit", month: "2-digit", year: "numeric" };
+        const formattedDate = today.toLocaleDateString("de-DE", options);
+        dateElement.innerText = `DANAS ${formattedDate} U PROJEKCIJI`;
+
+        // 2. Podaci o filmovima sa tačno definisanim terminima
+        // Samo 'activeTime' će biti klikabilan
+        const movies = [
+            {
+                title: "Kill Bill",
+                img: "https://resizing.flixster.com/RDZe6rzQh-0nZ3VH718YmvPgvHc=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzdmNjRjOGZkLWMxMzYtNGVlYi1iMzUyLTA0YjdlN2E2N2M2ZS5qcGc=",
+                activeTime: "20:30",
+            },
+            {
+                title: "Hamnet",
+                img: "https://upload.wikimedia.org/wikipedia/en/thumb/1/1f/Hamnet_film_poster.jpeg/250px-Hamnet_film_poster.jpeg",
+                activeTime: "18:00",
+            },
+            {
+                title: "Svadba",
+                img: "https://cinestarcinemas.ba/remote/185.155.226.145/movies/Svadba/svadba_556x800_hr.jpg",
+                activeTime: "16:15",
+            },
+            {
+                title: "Djavo nosi Pradu 2",
+                img: "https://m.media-amazon.com/images/M/MV5BZmM3ZDU3ODItZmY5Yi00OTQ2LWE5OTctZTA5NDBhMWJkOGY3XkEyXkFqcGc@._V1_.jpg",
+                activeTime: "21:00",
+            },
+            {
+                title: "David",
+                img: "https://m.media-amazon.com/images/M/MV5BODczZDkzMDgtYzRjMi00YWNkLWJhNzMtNGNiMzQxNzE1ZDc3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+                activeTime: "14:00",
+            },
+            {
+                title: "Drama",
+                img: "https://imgix.hoyts.com.au/mx/posters/au/the-drama-b0a8213c.jpg",
+                isFull: true,
+            },
+            {
+                title: "Super Mario Galaktički Film",
+                img: "https://upload.wikimedia.org/wikipedia/en/b/bf/The_Super_Mario_Galaxy_Movie_poster.jpeg",
+                isFull: true,
+            },
+            {
+                title: "Nemoguća misija 5",
+                img: "https://m.media-amazon.com/images/M/MV5BZjUwZjg2ZjAtY2RhZi00YmZjLTlhNGQtOWQwNDk1MjhhM2NhXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+                isFull: true,
+            },
+        ];
+
+        // Lista svih mogućih termina (da bi grid izgledao popunjeno)
+        const allPossibleTimes = ["14:00", "16:15", "18:00", "20:30", "21:00"];
+        const container = document.getElementById("schedule-container");
+
+        movies.forEach((movie) => {
+            const movieCard = document.createElement("div");
+            // Dodajemo klasu 'card-full' cijeloj kartici ako je rasprodato (za opcionalni sivi efekat)
+            movieCard.className = `schedule-card ${movie.isFull ? 'card-full' : ''}`;
+
+            let buttonsHTML = allPossibleTimes
+                .map((time) => {
+                    if (time === movie.activeTime && !movie.isFull) {
+                        return `<button class="time-btn" onclick="goToSala('${movie.title}', '${time}')">${time}</button>`;
+                    } else {
+                        return `<button class="time-btn disabled" title="Termin popunjen">${time}</button>`;
+                    }
+                })
+                .join("");
+
+            movieCard.innerHTML = `
+        <img src="${movie.img}" alt="${movie.title}">
+        <div class="schedule-info">
+            <h3>
+                ${movie.title} 
+                ${movie.isFull ? '<span class="badge-full">FULL</span>' : ''} 
+            </h3>
+            <div class="time-grid">${buttonsHTML}</div>
+        </div>
+    `;
+            container.appendChild(movieCard);
+        });
+
+        function goToSala(movie, time) {
+            localStorage.setItem("selectedMovie", movie);
+            localStorage.setItem("selectedTime", time);
+            window.location.href = "sala.html";
+        }
+    </script>
+</body>
+
+</html>

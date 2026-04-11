@@ -1,235 +1,63 @@
 <!doctype html>
 <html lang="bs">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kino – Sala</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="../css/sala.css" />
-  </head>
-  <body>
-    <nav>
-      <a class="nav-logo" href="#">🎬 CineHero</a>
-      <ul>
-        <li><a href="filmovi.html">Filmovi</a></li>
-        <li><a href="raspored.html">Raspored</a></li>
-        <li><a href="sala.html" class="active">Sala</a></li>
-      </ul>
-    </nav>
 
-    <main>
-      <!-- SEAT MAP -->
-      <div class="sala-panel">
-        <div class="sala-title">Odabir sjedišta</div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kino – Sala</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../css/sala.css" />
+</head>
 
-        <!-- SCREEN -->
-        <div class="screen-wrap">
-          <div class="screen-label">Platno</div>
-          <div class="screen"></div>
-        </div>
+<body>
+  <nav>
+    <a class="nav-logo" href="#">🎬 CineHero</a>
+    <ul>
+      <li><a href="filmovi.html">Filmovi</a></li>
+      <li><a href="raspored.html">Raspored</a></li>
+      <li><a href="sala.html" class="active">Sala</a></li>
+    </ul>
+  </nav>
 
-        <div class="seats-heading">Sjedište</div>
+  <main>
+    <div class="sala-panel">
+      <div id="sala"></div>
+    </div>
 
-        <!-- SEAT GRID: rows A–H, cols 10–1 -->
-        <div class="seat-grid">
-          <!-- Row A -->
-          <div class="seat-row">
-            <div class="row-label">A</div>
-            <div class="seats">
-              <div class="seat free">10</div>
-              <div class="seat free">9</div>
-              <div class="seat free">8</div>
-              <div class="seat taken">7</div>
-              <div class="seat free">6</div>
-              <div class="seat free">5</div>
-              <div class="seat free">4</div>
-              <div class="seat free">3</div>
-              <div class="seat free">2</div>
-              <div class="seat free">1</div>
-            </div>
-          </div>
-
-          <!-- Row B -->
-          <div class="seat-row">
-            <div class="row-label">B</div>
-            <div class="seats">
-              <div class="seat free">10</div>
-              <div class="seat taken">9</div>
-              <div class="seat taken">8</div>
-              <div class="seat free">7</div>
-              <div class="seat free">6</div>
-              <div class="seat selected">5</div>
-              <div class="seat selected">4</div>
-              <div class="seat free">3</div>
-              <div class="seat free">2</div>
-              <div class="seat free">1</div>
-            </div>
-          </div>
-
-          <!-- Row C -->
-          <div class="seat-row">
-            <div class="row-label">C</div>
-            <div class="seats">
-              <div class="seat free">10</div>
-              <div class="seat free">9</div>
-              <div class="seat free">8</div>
-              <div class="seat free">7</div>
-              <div class="seat taken">6</div>
-              <div class="seat free">5</div>
-              <div class="seat free">4</div>
-              <div class="seat free">3</div>
-              <div class="seat free">2</div>
-              <div class="seat free">1</div>
-            </div>
-          </div>
-
-          <!-- Row D -->
-          <div class="seat-row">
-            <div class="row-label">D</div>
-            <div class="seats">
-              <div class="seat taken">10</div>
-              <div class="seat free">9</div>
-              <div class="seat free">8</div>
-              <div class="seat free">7</div>
-              <div class="seat free">6</div>
-              <div class="seat free">5</div>
-              <div class="seat taken">4</div>
-              <div class="seat free">3</div>
-              <div class="seat free">2</div>
-              <div class="seat free">1</div>
-            </div>
-          </div>
-
-          <!-- Row E -->
-          <div class="seat-row">
-            <div class="row-label">E</div>
-            <div class="seats">
-              <div class="seat free">10</div>
-              <div class="seat free">9</div>
-              <div class="seat taken">8</div>
-              <div class="seat taken">7</div>
-              <div class="seat free">6</div>
-              <div class="seat free">5</div>
-              <div class="seat free">4</div>
-              <div class="seat free">3</div>
-              <div class="seat free">2</div>
-              <div class="seat free">1</div>
-            </div>
-          </div>
-
-          <!-- Row F -->
-          <div class="seat-row">
-            <div class="row-label">F</div>
-            <div class="seats">
-              <div class="seat free">10</div>
-              <div class="seat free">9</div>
-              <div class="seat free">8</div>
-              <div class="seat free">7</div>
-              <div class="seat free">6</div>
-              <div class="seat taken">5</div>
-              <div class="seat free">4</div>
-              <div class="seat free">3</div>
-              <div class="seat free">2</div>
-              <div class="seat free">1</div>
-            </div>
-          </div>
-
-          <!-- Row G -->
-          <div class="seat-row">
-            <div class="row-label">G</div>
-            <div class="seats">
-              <div class="seat free">10</div>
-              <div class="seat free">9</div>
-              <div class="seat free">8</div>
-              <div class="seat free">7</div>
-              <div class="seat free">6</div>
-              <div class="seat free">5</div>
-              <div class="seat free">4</div>
-              <div class="seat taken">3</div>
-              <div class="seat free">2</div>
-              <div class="seat free">1</div>
-            </div>
-          </div>
-
-          <!-- Row H -->
-          <div class="seat-row">
-            <div class="row-label">H</div>
-            <div class="seats">
-              <div class="seat free">10</div>
-              <div class="seat free">9</div>
-              <div class="seat free">8</div>
-              <div class="seat free">7</div>
-              <div class="seat free">6</div>
-              <div class="seat free">5</div>
-              <div class="seat free">4</div>
-              <div class="seat free">3</div>
-              <div class="seat free">2</div>
-              <div class="seat free">1</div>
-            </div>
-          </div>
-        </div>
-        <!-- /.seat-grid -->
-
-        <!-- LEGEND -->
-        <div class="legend">
-          <div class="legend-item">
-            <div class="legend-swatch free"></div>
-            Slobodno
-          </div>
-          <div class="legend-item">
-            <div class="legend-swatch taken"></div>
-            Zauzeto
-          </div>
-          <div class="legend-item">
-            <div class="legend-swatch selected"></div>
-            Rezervisano
-          </div>
+    <div class="summary-panel">
+      <div class="film-chip">
+        <img id="chip-poster" class="film-chip-poster" src="" alt="" />
+        <div class="film-chip-info">
+          <div id="chip-film" class="film-chip-title">–</div>
+          <div id="chip-vrijeme" class="film-chip-meta">–</div>
         </div>
       </div>
-      <!-- /.sala-panel -->
 
-      <!-- SUMMARY SIDEBAR -->
-      <div class="summary-panel">
-        <!-- Film chip -->
-        <div class="film-chip">
-          <img
-            class="film-chip-poster"
-            src="https://resizing.flixster.com/RDZe6rzQh-0nZ3VH718YmvPgvHc=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzdmNjRjOGZkLWMxMzYtNGVlYi1iMzUyLTA0YjdlN2E2N2M2ZS5qcGc="
-            alt="Kill Bill"
-          />
-          <div class="film-chip-info">
-            <div class="film-chip-title">Kill Bill</div>
-            <div class="film-chip-meta">Petak, 20:30</div>
-          </div>
-        </div>
+      <div class="summary-title">Sažetak rezervacije</div>
 
-        <div class="summary-title">Sažetak rezervacije</div>
-
-        <div class="summary-block">
-          <strong>Odabrana sjedišta</strong>
-          <ul class="summary-seats-list">
-            <li>Red B, Sjedište 4</li>
-            <li>Red B, Sjedište 5</li>
-          </ul>
-        </div>
-
-        <div class="summary-price">
-          <span
-            >Cijena<br /><small
-              style="font-size: 0.65rem; letter-spacing: 0.5px; color: #8a96a8"
-              >2 × 10 KM</small
-            ></span
-          >
-          <span class="price-val">20 KM</span>
-        </div>
-
-        <button class="btn-confirm">Potvrdi rezervaciju</button>
-        <a href="filmovi.html" class="btn-back">← Nazad na izbor filma</a>
+      <div class="summary-block">
+        <strong>Odabrana sjedišta</strong>
+        <ul class="summary-seats-list" id="summary-lista">
+          <li class="summary-prazno">Nijedno sjedište nije odabrano</li>
+        </ul>
       </div>
-      <!-- /.summary-panel -->
-    </main>
-  </body>
+
+      <div class="summary-price">
+        <span>
+          Cijena<br />
+          <small id="summary-br" style="font-size: 0.65rem; letter-spacing: 0.5px; color: #8a96a8">0 × 10 KM</small>
+        </span>
+        <span id="summary-cijena" class="price-val">0 KM</span>
+      </div>
+
+      <button class="btn-confirm">Potvrdi rezervaciju</button>
+      <a href="filmovi.html" class="btn-back">← Nazad na izbor filma</a>
+    </div>
+  </main>
+
+  <script src="../scripts/kinoSala.js"></script>
+  <script src="../scripts/app.js"></script>
+</body>
+
 </html>
